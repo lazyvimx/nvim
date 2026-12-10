@@ -701,8 +701,11 @@ Disabled in VSCode.
 
 **Import:** `lazyvimx.extras.perf.auto-update-deps`
 
-Auto-updates every Mason package on startup: LSP servers, debuggers, linters, and
-formatters — including ones installed manually via `:MasonInstall`.
+Auto-updates installed Mason packages required by the active LSP, debugger, and
+`mason.nvim.ensure_installed` configuration on startup. Packages left behind by
+disabled extras or installed manually are skipped unless the active configuration
+still requires them. Use this plugin's `ensure_installed` option to explicitly
+manage additional packages.
 
 **Plugin:** [`WhoIsSethDaniel/mason-tool-installer.nvim`](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim)
 

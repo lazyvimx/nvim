@@ -694,8 +694,10 @@ bufferline, тёмный (`nord`) и светлый (`nord-light`) вариан�
 
 **Импорт:** `lazyvimx.extras.perf.auto-update-deps`
 
-Автообновление всех пакетов Mason при старте: LSP-серверов, отладчиков, линтеров и
-форматтеров — включая установленные вручную через `:MasonInstall`.
+При старте обновляет установленные пакеты Mason, нужные активным настройкам LSP,
+отладчиков и `mason.nvim.ensure_installed`. Пакеты отключённых экстр и установленные
+вручную пропускаются, если они больше не нужны активной конфигурации. Дополнительные
+пакеты можно явно указать в опции `ensure_installed` этого плагина.
 
 **Плагин:** [`WhoIsSethDaniel/mason-tool-installer.nvim`](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim)
 
