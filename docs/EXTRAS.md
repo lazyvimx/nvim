@@ -63,7 +63,7 @@ All of lazyvimx: overrides, every extra, colorschemes, and custom keymaps.
 
 - `core.colorschemes` — additional colorschemes
 - `core.overrides` — all 40 overrides
-- `core.extras` — all 52 extras from the registry
+- `core.extras` — all 53 extras from the registry
 - `core.keys` — custom keymaps
 
 On startup it also checks whether the recommended LazyVim extras are enabled and shows a
@@ -89,7 +89,7 @@ More in [Architecture](./ARCHITECTURE.md#overrides-system).
 
 **Import:** `lazyvimx.extras.core.extras`
 
-The registry of all 52 feature extras (every category except `colorschemes`) — one import
+The registry of all 53 feature extras (every category except `colorschemes`) — one import
 instead of fifty-two. `ui.better-progressbar` from the registry is enabled only under
 Ghostty (`TERM=xterm-ghostty`).
 
