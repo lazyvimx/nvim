@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.0](https://github.com/lazyvimx/nvim/compare/v1.15.0...v1.16.0) (2027-01-01)
+
+
+### Features
+
+* **buf:** add a chezmoi extra ([ae5d2cc](https://github.com/lazyvimx/nvim/commit/ae5d2cc106a7bb73e16584fe7681c2d4d41f1c47))
+
 ## [1.15.0](https://github.com/lazyvimx/nvim/compare/v1.14.0...v1.15.0) (2026-12-10)
 
 
