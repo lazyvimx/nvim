@@ -3,7 +3,7 @@
 > [!TIP]
 > **🇷🇺 Русская версия:** [EXTRAS.ru.md](EXTRAS.ru.md)
 
-The complete reference for all 53 lazyvimx extras.
+The complete reference for all 54 lazyvimx extras.
 
 ## 📑 Table of Contents
 
@@ -12,7 +12,7 @@ The complete reference for all 53 lazyvimx extras.
 - [UI (22)](#🎨-ui)
 - [Coding (2)](#✍️-coding)
 - [Motions (6)](#🧭-motions)
-- [Buf (4)](#🗂️-buf)
+- [Buf (5)](#🗂️-buf)
 - [Git (4)](#🔀-git)
 - [Lang (5)](#🌐-lang)
 - [Linting (2)](#🧹-linting)
@@ -491,6 +491,33 @@ Splitting and joining code blocks via tree-sitter: objects, arrays, arguments, J
 
 ## 🗂️ Buf
 
+### buf.chezmoi
+
+**Import:** `lazyvimx.extras.buf.chezmoi`
+
+At startup the extra runs `chezmoi source-path` to find the configured source tree.
+Open a `*.tmpl` file there to highlight Go template actions alongside the target syntax.
+For example, `private_config.yaml.tmpl` uses YAML, `run_once_install.sh.tmpl` uses sh,
+and `dot_zshrc.tmpl` uses zsh. A partial such as `.chezmoitemplates/header.tmpl` gets
+template highlighting even when Neovim cannot infer a target language.
+
+The extra uses Neovim's built-in syntax highlighting. Keep `:syntax enable` on.
+The same import enables in-place editing of encrypted sources. It never runs `chezmoi apply`.
+
+For encrypted files, configure chezmoi and install an external `age` with support for
+your keys, including PQ. Open `.chezmoitemplates/**/*.age` or `encrypted_*.age` under
+the source root normally. JSON opens in the same buffer. Only use these paths for files
+meant for the configured chezmoi recipients.
+
+`:w` verifies the new ciphertext by decrypting it, then atomically replaces the file with
+the same permission bits. Links and conflicting changes block writes. Use `:q!` to discard
+edits. No plaintext temporary file, swap, backup or persistent undo is created by the extra.
+
+Opening a secret disables ShaDa writes for the rest of the session. Registers remain in
+memory. Yanks follow your usual `clipboard` setting and `TextYankPost` handlers. With
+`unnamedplus`, `y` copies plaintext to the system clipboard. Clipboard history and plugins
+can retain secrets even after you close the buffer. Use trusted plugins only.
+
 ### buf.delete-inactive
 
 **Import:** `lazyvimx.extras.buf.delete-inactive`
@@ -772,7 +799,7 @@ by Jest itself, the `CI=true` environment variable.
 | ------------ | ------ | ---------------------------------------- |
 | UI           | 22     | Interface and looks                      |
 | Motions      | 6      | Navigation and code movement             |
-| Buf          | 4      | Buffer management                        |
+| Buf          | 5      | Buffer management                        |
 | Git          | 4      | Git and GitLab                           |
 | Lang         | 5      | Language support                         |
 | Perf         | 5      | Performance and convenience              |
@@ -781,7 +808,7 @@ by Jest itself, the `CI=true` environment variable.
 | Colorschemes | 1      | Colorschemes                             |
 | DAP          | 1      | Debugging                                |
 | Test         | 1      | Testing                                  |
-| **Total**    | **53** | plus 5 core modules for enabling bundles |
+| **Total**    | **54** | plus 5 core modules for enabling bundles |
 
 ## 🚀 Where to Start
 

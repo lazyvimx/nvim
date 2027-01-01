@@ -1,6 +1,7 @@
 return {
 	desc = "Registry of all lazyvimx extras for enabling all features at once",
 
+	{ import = "lazyvimx.extras.buf.chezmoi" },
 	{ import = "lazyvimx.extras.buf.delete-inactive" },
 	{ import = "lazyvimx.extras.buf.delete-no-name" },
 	{ import = "lazyvimx.extras.buf.remote-mounts" },
